@@ -65,6 +65,17 @@ any affected child ontology.
 
 ## Current contracts
 
+- Owner direction, 2026-10-18: retire AnalogToBi originals and their derivative
+  rows from active engineering-reference selection and new decomposition/
+  testbench evaluations. Preserve downloads and historical experiments as
+  evidence; do not treat old inventories as the current selection. The sole
+  adopted exception is a separately reconstructed `curated_2335` reference,
+  with explicit amplifier hierarchy, Cadence-directed wiring corrections,
+  provenance and unavailable electrical inputs retained. This is a curated
+  connectivity reference, not blanket dataset rehabilitation or an electrically
+  qualified DUT. The operator's active selection is local and unshipped;
+  source-independent library APIs are unchanged.
+
 - `unit.toml` declares immediate children and parent-owned workflows using
   relative paths.
 - `composition.py` validates declarations, renders the ontology tree, composes
@@ -77,6 +88,13 @@ any affected child ontology.
   generated `_runs` evidence is excluded from that authored-documentation view.
 - Child public Python and CLI contracts remain owned and versioned by their
   units.
+- Publication boundary (owner direction, 2026-10-06): local decomposition
+  evaluation and root research-corpus workspaces stay outside Git/distribution;
+  personal review sidecars stay local in each Git checkout. Documentation
+  staging excludes those sidecars. Maintained findings may inform public guides
+  without importing raw evidence or promising bundled corpus reproduction.
+  Ignore rules do not erase past history or change filesystem-browser access;
+  the scoped audit is maintained in `docs/publication-boundary.md`.
 - Root integration checks may verify explicit relationships such as
   `netlist-decomposition` consuming `spice-canonical`.
 - `docs/vision/open-concepts.md` registers every concept raised by the Hedloom Flow
@@ -111,11 +129,15 @@ any affected child ontology.
   runtime objects without moving scheduling responsibility into the adapter.
 - `sidecar-edits` contributes reviewable simulation-directory preparation.
 - `spice-canonical` contributes canonical netlist extraction, including ordered raw
-  subcircuit defaults separately from instance overrides. Ambiguous undeclared
+  subcircuit defaults and scoped operative `.PARAM` assignments separately from
+  instance overrides. All top-level assignments share one root table and survive
+  definition-library export; retained expressions do not establish resolved values.
+  Ambiguous undeclared
   BJT terminal/model boundaries remain unresolved raw evidence rather than guessed
   connectivity; available syntax-defined primitives remain usable without model bodies.
 - `netlist-decomposition` contributes functional block recognition over the
   canonical representation.
+
 - `netlist-comparison` contributes tentative counterpart groups and conditional
   differences over public canonical objects, preserving defaults and call overrides.
   It owns occurrence expansion and explicitly supplied global-net scoping; extraction
@@ -124,6 +146,17 @@ any affected child ontology.
   incidence only, not hidden-library connectivity or electrical equivalence. The
   headless CLI provides discovery and deterministic previews alongside complete JSON;
   prototype maturity and the distinction between correspondence and identity remain.
+
+The decomposition power-domain inquiry exposed a cross-unit terminal-contract
+defect in ngspice VDMOS inputs. Canonical now distinguishes declared three-terminal
+power MOS and explicit thermal terminals from the four-terminal integrated MOS
+interface, retaining type/model identity and unresolved ambiguous syntax.
+The experimental decomposition work ([PR #1](https://github.com/smldis/netlist-decomposition/pull/1))
+consumes those roles without promoting `vdmos` to ideal CMOS or discarding
+thermal/isolation terminals; it is not part of the composed pin. This correction
+belongs at the existing
+extraction boundary; device-capability and power-role interpretations remain
+decomposition-owned. The original circuit files remain authoritative.
 
 The component registration, workspace dependencies and root contract checks travel
 with pinned public revisions. A submodule URL alone does not make a new capability
@@ -138,6 +171,22 @@ loads those artifacts through the canonical reader. Its `--black-box-missing`
 option applies an explicit stable-cell/interface and unchanged-internals assumption;
 this does not establish hidden-library equivalence. Incompatible interfaces and
 one-sided definitions stay unresolved.
+
+Owner direction and Astra review, 2026-10-06, extend this handoff with
+project-owned namespaced tables and columns. Canonical preserves unfamiliar
+schemas and validates a snapshot-bound artifact envelope; producers own their
+meaning, original basis and semantic validity. Structural Circuit/Device
+contracts remain unchanged. Core-changing transforms require explicit removal
+or reauthoring, and core-only export is explicit. Comparison keeps its existing
+represented-core identity, excluding artifact annotations; its structural
+reports do not promise to export them. The composed decomposition revision still
+analyzes Circuit snapshots. Its experimental, unmerged adapter exports a root-scoped inspection findings
+namespace, with original producer basis and overlapping roles. Its reading
+renderer consumes saved evidence or canonical artifacts, preserves foreign
+schemas and emits reversible identity maps, explicit unsupported occurrences
+and separately sourced bindings/human groups. The saved analysis remains the
+reconstructible query artifact; the original deck retains simulator authority.
+This adds no parsing or functional schema policy to canonical.
 
 The comparison child also owns saved-result projections, architecture-first
 parameter suppression, regional population evidence and opt-in omission/paired-swap

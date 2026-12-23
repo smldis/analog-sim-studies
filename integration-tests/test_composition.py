@@ -153,6 +153,8 @@ def test_docs_stage_includes_nested_units_and_links_them(tmp_path: Path) -> None
     run_artifact = root / "parent" / "nested" / "docs" / "_runs" / "report.md"
     run_artifact.parent.mkdir()
     run_artifact.write_text("# Not documentation\n", encoding="utf-8")
+    (root / "docs" / "index.md.ovnote").write_text("private root notes")
+    (root / "parent" / "docs" / "index.md.ovnote").write_text("private child notes")
 
     stage = tmp_path / "stage"
     composition.stage_docs(composition.load_unit(root), stage)
@@ -160,6 +162,7 @@ def test_docs_stage_includes_nested_units_and_links_them(tmp_path: Path) -> None
     assert (stage / "children" / "parent" / "docs" / "index.md").is_file()
     assert (stage / "children" / "nested" / "docs" / "index.md").is_file()
     assert not (stage / "children" / "nested" / "docs" / "_runs").exists()
+    assert not list(stage.rglob("*.ovnote"))
     composed = (stage / "_composed-children.md").read_text(encoding="utf-8")
     assert "parent <children/parent/docs/index.md>" in composed
     assert "nested <children/nested/docs/index.md>" in composed

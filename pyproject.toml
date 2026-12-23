@@ -6,7 +6,7 @@ exclude = ["hedloom"]
 # bokeh is here for the same reason it is in hedloom's own dev group:
 # dependency groups are not transitive, so this venv would otherwise
 # skip the cluster test that needs a dashboard to exist at all.
-dev = ["hedloom[dask,pooled]", "spice-canonical", "netlist-decomposition",
+dev = ["hedloom[dask,pooled]", "hedloom-control", "spice-canonical", "netlist-decomposition",
        "netlist-comparison", "sidecar-edits[docs]", "bokeh",
        "build", "pytest", "setuptools>=69", "wheel"]
 
@@ -18,6 +18,7 @@ dev = { requires-python = ">=3.11" }
 # repository develops against goes stale the moment the submodule moves,
 # and the copy shadows the source without saying so.
 hedloom               = { path = "hedloom", editable = true }
+hedloom-control       = { path = "hedloom/control", editable = true }
 spice-canonical       = { workspace = true }
 netlist-decomposition = { workspace = true }
 netlist-comparison    = { workspace = true }

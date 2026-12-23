@@ -244,7 +244,7 @@ def test_staging_moves_only_relative_links_to_staged_files(tmp_path: Path) -> No
 def test_repository_tree_has_its_declared_units_and_no_root_src() -> None:
     unit = composition.load_unit(ROOT)
 
-    # Sorted, not in declaration order: `hedloom` composes the three Hedloom units, and
+    # Sorted, not in declaration order: `hedloom` composes the four Hedloom units, and
     # the remaining siblings supply real circuit work.
     assert [child.unit_id for child in unit.children] == [
         "hedloom",
@@ -255,6 +255,7 @@ def test_repository_tree_has_its_declared_units_and_no_root_src() -> None:
     ]
     hedloom = next(child for child in unit.children if child.unit_id == "hedloom")
     assert [child.unit_id for child in hedloom.children] == [
+        "hedloom-control",
         "hedloom-exec",
         "hedloom-flow",
         "hedloom-run",

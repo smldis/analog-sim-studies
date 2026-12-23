@@ -103,10 +103,12 @@ any affected child ontology.
 ## Contributions from children
 
 - `hedloom` contributes the domain-generic, operator-facing join between
-  authored operations and their execution. Its three children retain their
+  authored operations and their execution. Its execution-related children retain their
   narrower contracts: `hedloom-flow` owns static planning and deterministic
   Plan IR, `hedloom-exec` owns the durable lifecycle of one attempt, and
-  `hedloom-run` owns plan traversal and readiness.
+  `hedloom-run` owns plan traversal and readiness. The optional fourth child,
+  `hedloom-control`, owns trusted local Python inspection and control of live
+  runtime objects without moving scheduling responsibility into the adapter.
 - `sidecar-edits` contributes reviewable simulation-directory preparation.
 - `spice-canonical` contributes canonical netlist extraction, including ordered raw
   subcircuit defaults separately from instance overrides. Ambiguous undeclared
@@ -157,7 +159,7 @@ canonical-to-comparison route without making agent proposals into identities or
 claiming private-case usefulness. This is an available prototype slice, not a
 change to the comparator's default matching mode.
 
-`hedloom-exec` consumes `hedloom-flow`'s schema-4 Plan **document**, not its package.
+`hedloom-exec` consumes `hedloom-flow`'s schema-5 Plan **document**, not its package.
 The cross-unit contract is therefore the portable plain-data artifact: neither
 unit imports the other, and any producer of the same document composes equally
 well. `hedloom-flow` stays executor-neutral; `hedloom-exec` reads a Plan but neither
@@ -228,7 +230,7 @@ must use the current implementations.
 
 The immediate children authored in `unit.toml` are `hedloom`, `sidecar-edits`,
 `spice-canonical`, `netlist-decomposition`, and `netlist-comparison`. Hedloom in turn declares its
-three constituent units. A future child may declare children with the same
+four constituent units. A future child may declare children with the same
 contract; the loader, test traversal, and documentation composition recurse.
 
 ## Executable study measurement experience

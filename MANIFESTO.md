@@ -1,114 +1,141 @@
-# What Could IC Design Become?
+# Analog Sim Studies
 
-What is it like to design an integrated circuit, and what would we like that
-work to become? We begin with the experience we have brought together so far.
-Much of it comes from analog design. Our understanding of IC design is
-necessarily incomplete. Whole stretches of the work, and the perspectives of
-people who share in it, are missing from this account. What they have learned
-may change even the questions we think are worth asking.
+## What could IC design become?
 
 There is pleasure in coming to understand a circuit. An unexpected result can
 hold our attention long enough to undo an assumption we have carried for years.
-A colleague can look at the same result, ask a question we would never have
-thought to ask, and change what we see. We want a future in which designers
-have room for that kind of attention, and for the detours it can invite.
+A colleague can look at the same waveform, ask a question we would never have
+thought to ask, and change what we see.
 
-Some of what brought us here is frustration. In the analog work that gave rise
-to this project, a result can survive for years while the reasoning that made
-it persuasive disappears. We know how to copy a simulation directory. It is
-harder to recover which assumption was being tested, or why someone who knew
-the circuit well chose to leave it as it was. Even when the original designer
-is still available, much of the conversation goes into reconstructing a
-question that two people could have been investigating together.
+Sometimes the first thing we have to ask each other is how to get that
+waveform back. We know how to copy a simulation directory. It is harder to
+recover which assumption we were testing, or why someone who knew the circuit
+well chose to leave it as it was. Even when that person is still here, we can
+spend much of our time together reconstructing a question we could have been
+investigating.
 
 There is a quieter loss in the things we never try. The effort of setting up
 another experiment enters into the decision to pursue it. Over time, what is
 convenient to ask can come to feel like the natural extent of our curiosity.
-We want designers to have a say in the conditions under which they think and
-work, including the freedom to change tools and practices they helped create.
-We want designers to be able to carry their work into tools they have yet to
-choose, and to leave it intelligible to people they may never meet.
 
-We value the judgment that grows through doing this work. We want a designer
-to be able to follow a promising idea while it is still half formed. We also
-want someone returning to a consequential decision to understand what people
-knew at the time and where they were unsure. Those wishes sometimes pull in
-different directions. Learning when to leave a trace, what is worth passing
-on, and what is best learned alongside another person is part of the inquiry.
+We want designers to have room to follow a question wherever it leads, and
+to leave others enough understanding to take it further. We want the people
+doing the work to have a say in the conditions under which they think,
+including the freedom to change tools and practices they helped create.
 
-## What our work has taught us so far
+Analog Sim Studies is our attempt to build tools around those wishes. Analog
+design is where we began and where we put our ideas to the test. Much of IC
+design is missing from this account. The people who know those parts of the
+work may change even the questions we think are worth asking.
 
-### Freedom to choose our tools
+## What is worth carrying forward?
 
-In Analog Sim Studies we have felt the cost of tying a procedure to a live
-design session. A frozen window can interrupt an afternoon. Repeating the
-same sequence by hand the next day is a second cost. This is why we prefer
-Python for expressing a study and command-line tools for work we expect to
-repeat. A colleague can read the Python, change a condition, and use the
-scientific libraries they already know. A command someone tries at a terminal
-can later run unattended or be used by an agent. We still want to sit with a
-waveform and explore it visually. We want the work to remain accessible
-after we close that window.
+A *study* can begin with a suspicion about a circuit, long before we know
+what to measure or whether to simulate anything. The question changes as we
+learn. We want to be able to follow it from what we first wondered, through
+what we tried and saw, to what we decided.
 
-### Evidence that travels with a result
+If every hunch calls for a written account, we will pursue fewer of them.
+Yet a sentence about why we abandoned an experiment may spare someone the
+trouble of repeating it. We want our tools to remember which circuit we ran,
+with which models and under which conditions. That leaves us free to record
+what only we know, like why the result surprised us. And some judgment is
+best learned sitting beside someone who knows where to look.
 
-A saved waveform in a documented format lets another engineer examine the
-evidence. Deciding
-whether it answers today's question also takes knowledge of the circuit,
-models, conditions, and measurement that gave it meaning. Sometimes a change
-of specification calls only for a fresh judgment on the existing evidence.
-Work worth reusing deserves enough context for someone else to make that call.
+As others come to rely on a decision, we owe them a clearer account of the
+alternatives we considered, the conditions under which the evidence held,
+the criteria we applied and the uncertainty we accepted. Someone returning
+to the work should be able to disagree with us and know where to begin.
 
-### Composability at every scale
+## What can we still trust when something changes?
 
-Software development has taught us the value of dividing a difficult task
-into parts small enough for someone to understand, test, and maintain. A
-measurement that estimates a crossing from waveform samples is one such part.
-Someone can correct its interpolation, check it against a curve with a known
-crossing, and take it to another testbench. The larger study benefits because
-the people who put it together know what the measurement expects and what its
-answer means.
+In our amplifier studies we found an error in the way we estimated phase
+between samples. Imagine two successive readings of −179° and +179°. A
+straight average gives 0°. On a continuous trace passing through −180°,
+that puts us half a turn away from the answer.
 
-We want to try that reasoning at every scale of the project. A team can
-divide an investigation into questions that different people can pursue,
-then bring their findings together around the decision they share. Choosing
-the boundaries takes judgment. If two answers both depend on how the circuit
-was biased, that shared condition has to travel with them. Sometimes the
-simplest useful part is the one that keeps two tightly coupled questions
-together.
+We corrected the calculation and checked it against a case with a known
+answer. The saved waveforms still held the samples we needed. We could
+repeat the measurement on those samples and reconsider the conclusions
+that depended on it.
 
-### How components learn from use
+A change to a specification might leave even the measurement intact. A new
+load on the circuit might call for another simulation. We want to see which
+parts of a study depend on what changed, so we can judge where to pick up
+the work and explain why the rest still applies.
 
-Our tools need a way to learn from being used. Each component has an
-ONTOLOME, its evolving account of what it is for, what others rely on it
-for, and what it might become. An ONTOLOME steals a little attention from
-the people and agents who encounter it on their way to doing something else.
-It asks them to look briefly at the work from the component’s point of view.
-What did this encounter reveal about its purpose or its assumptions?
+We aim for full reproducibility. That means making the procedure, models,
+tool versions and data recoverable, including large results and resources
+that require permission to use. When we share a study, we should be clear
+about what another engineer can reproduce. Recovering an identical artifact,
+repeating a procedure and reaching the same engineering conclusion under
+stated conditions are different claims. Where we fall short, the person
+relying on the work should be able to tell.
 
-When a user sees something worth carrying forward, they revise that account
-while the experience is fresh. The next user inherits that understanding
-and gets to test it in different circumstances. This is how the component’s
-understanding of itself evolves through ordinary use. The effort it borrows
-should stay small enough that people can get on with the work that brought
-them there.
+## Who controls the work?
 
-## What others may bring
+We want to sit with a waveform and explore it visually. We also know the
+cost of tying a procedure to a live session. A frozen window can interrupt
+an afternoon. Repeating the same sequence by hand the next day is a second
+cost. Closing a window, changing a vendor or losing access to a service
+should leave us able to understand the work and carry it elsewhere.
 
-This manifesto can evolve in pieces too. Each account above brings an
-experience together with the conviction we draw from it. A designer who has
-learned something different about maintaining a shared tool can revisit the
-passage on composability. Someone whose experience raises a question we have
-yet to ask can give it a passage of its own. In either case we can ask what
-that contribution changes elsewhere in our understanding.
+That is why we are building an open, headless, Python-native study system.
+Python lets a colleague read a procedure, change a condition and bring in
+scientific tools they already know. Essential operations should be available
+without an interactive session. Ordinary files and documented formats should
+let us inspect a study, find its evidence and take it into tools we have yet
+to choose.
 
-Other designers will have their own reasons for wanting change, and good
-reasons to cherish things we have scarcely noticed. When those experiences
-are shared, we want to understand the circumstances that gave them meaning.
-Where accounts disagree, the difference may tell us something that either
-account alone would miss. A future version of this manifesto should be able
-to give up a conviction as readily as it takes one on.
+An engineer should be able to examine the proposed work, run it directly or
+entrust it to a script, a CI job or an agent, and question the result. An
+agent can make an experiment cheap enough to try for the first time. The
+system should remain useful without AI.
 
-This is the ground from which we set out. As we try things and learn from
-others, we want to keep asking what has become possible for the people doing
-the work, what they want to carry forward, and what they are still missing.
+## Where does one part end and another begin?
+
+We could check the phase calculation on its own because we knew what samples
+it expected and what its answer meant. We want useful parts like that to
+work independently, fit into an existing testbench and travel to another
+study. Where a capability serves people outside analog design, they should
+be able to use it without learning our circuit terminology.
+
+The same question arises when people divide an investigation. Two designers
+can pursue different questions about the same circuit. If their answers
+depend on how it was biased, that shared condition has to travel with both
+answers. Sometimes the simplest way to preserve what matters is to keep the
+questions together.
+
+When a boundary forces us to repeat work or lose a distinction an engineer
+needs, we expect people and agents to question it as part of ordinary work.
+Ask what purpose it serves, consider what would happen if we moved or removed
+it, and try a small experiment when that would settle the matter. If we
+change what others can rely on, say so explicitly and explain the evidence
+and the cost. Keep the engineering need in view, especially when it would
+be convenient to narrow it to fit the tools we already have.
+
+## How do we learn from use?
+
+Each component has an ONTOLOME, its evolving account of what it is for,
+what others rely on it for and what it might become. It borrows a little
+attention from the people and agents who encounter it on their way to doing
+something else. What did this encounter reveal about the component’s
+assumptions? When we learn something worth passing on, we revise the account
+while the experience is fresh. The next person can put it to the test.
+
+This manifesto is open to the same scrutiny. Choosing Python, for instance,
+commits us to making a study easy to read, run and extend in Python today.
+If another approach gives designers more control, we should examine it.
+What would become possible? What would happen to the studies people have
+already written?
+
+Anyone who sees the work differently can bring an experience to these pages,
+challenge a conviction or raise a question we have missed. Where accounts
+disagree, the circumstances that explain the difference may teach us more
+than either account alone. When we change our minds, we should say what
+we learned and which commitments we are revising.
+
+One way to judge our progress is to return to those two colleagues looking
+at a waveform. How soon can they get to the question that brought them
+together? What can they now try that they would once have let go? And what
+will the next designer be able to make of what they learn?

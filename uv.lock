@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -27,6 +27,7 @@ dev = [
     { name = "bokeh", marker = "python_full_version >= '3.11'" },
     { name = "build", marker = "python_full_version >= '3.11'" },
     { name = "hedloom", extras = ["dask", "pooled"], marker = "python_full_version >= '3.11'", editable = "hedloom" },
+    { name = "hedloom-control", marker = "python_full_version >= '3.11'", editable = "hedloom/control" },
     { name = "netlist-comparison", marker = "python_full_version >= '3.11'", editable = "netlist-comparison" },
     { name = "netlist-decomposition", marker = "python_full_version >= '3.11'", editable = "netlist-decomposition" },
     { name = "pytest", marker = "python_full_version >= '3.11'" },
@@ -35,6 +36,9 @@ dev = [
     { name = "spice-canonical", marker = "python_full_version >= '3.11'", editable = "spice-canonical" },
     { name = "wheel", marker = "python_full_version >= '3.11'" },
 ]
+
+[manifest.group-requires-python]
+dev = ">=3.11"
 
 [[package]]
 name = "accessible-pygments"
@@ -734,11 +738,17 @@ provides-extras = ["dask", "pooled"]
 [package.metadata.requires-dev]
 dev = [
     { name = "bokeh" },
+    { name = "hedloom-control", editable = "hedloom/control" },
     { name = "hedloom-flow", extras = ["dask"], editable = "hedloom/flow" },
     { name = "hedloom-run", extras = ["pooled"], editable = "hedloom/run" },
     { name = "pytest" },
     { name = "setuptools", specifier = ">=69" },
 ]
+
+[[package]]
+name = "hedloom-control"
+version = "0.1.0"
+source = { editable = "hedloom/control" }
 
 [[package]]
 name = "hedloom-exec"

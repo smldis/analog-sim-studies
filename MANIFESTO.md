@@ -1,188 +1,114 @@
-# Analog Sim Studies: A Headless, Python-Native Study System
+# What Could IC Design Become?
 
-This manifesto explains the situation that motivates our work, the needs we
-intend to serve, and the future we want to make possible. It provides shared
-reasons for choosing a direction when the answer is open. Each ONTOLOME is an
-ongoing study of the component at its location. Humans and agents lend it the
-capacity to reflect on its purpose, experience, relationships, and possibilities,
-allowing its understanding of itself to evolve through use. Its responsibilities
-and commitments are part of that understanding; its present boundaries and
-implementation remain open to revision.
-These aims guide judgment. The degree of structure and formality should serve
-the work at hand.
+What is it like to design an integrated circuit, and what would we like that
+work to become? We begin with the experience we have brought together so far.
+Much of it comes from analog design. Our understanding of IC design is
+necessarily incomplete. Whole stretches of the work, and the perspectives of
+people who share in it, are missing from this account. What they have learned
+may change even the questions we think are worth asking.
 
-## The environment we work in
+There is pleasure in coming to understand a circuit. An unexpected result can
+hold our attention long enough to undo an assumption we have carried for years.
+A colleague can look at the same result, ask a question we would never have
+thought to ask, and change what we see. We want a future in which designers
+have room for that kind of attention, and for the detours it can invite.
 
-Analog engineering advances through questions, experiments, interpretation,
-and decisions. A design is understood through the conditions under which it
-was examined, the alternatives considered, and the evidence behind its
-tradeoffs. Much of that understanding accumulates across iterations rather
-than within any single simulation.
+Some of what brought us here is frustration. In the analog work that gave rise
+to this project, a result can survive for years while the reasoning that made
+it persuasive disappears. We know how to copy a simulation directory. It is
+harder to recover which assumption was being tested, or why someone who knew
+the circuit well chose to leave it as it was. Even when the original designer
+is still available, much of the conversation goes into reconstructing a
+question that two people could have been investigating together.
 
-The tools we use do not always carry that understanding forward. In our daily
-work, commercial environments impose recurring costs through freezing
-sessions, heavy resource use, complex APIs, and reusable intent tied to
-licenses and GUI-centered state. Around them, copied directories, local
-scripts, manual evaluation, and remembered procedures fill the gaps. A result
-may survive while the question, assumptions, or decisions that explain it
-become difficult to recover.
+There is a quieter loss in the things we never try. The effort of setting up
+another experiment enters into the decision to pursue it. Over time, what is
+convenient to ask can come to feel like the natural extent of our curiosity.
+We want designers to have a say in the conditions under which they think and
+work, including the freedom to change tools and practices they helped create.
+We want designers to be able to carry their work into tools they have yet to
+choose, and to leave it intelligible to people they may never meet.
 
-The recurring needs are concrete: reuse a testbench without rediscovering its
-setup, express parameters and corners coherently, compare design variants,
-coordinate dependent work, evaluate results without manual transcription,
-and understand what a changed input makes necessary to reconsider. These
-activities belong to one engineering inquiry even when different tools
-perform them.
+We value the judgment that grows through doing this work. We want a designer
+to be able to follow a promising idea while it is still half formed. We also
+want someone returning to a consequential decision to understand what people
+knew at the time and where they were unsure. Those wishes sometimes pull in
+different directions. Learning when to leave a trace, what is worth passing
+on, and what is best learned alongside another person is part of the inquiry.
 
-Programmable tools and AI assistance create opportunities to build workflows
-closer to these needs. Autonomous agents can reduce the effort of trying an
-idea, building a prototype, and exploring alternatives. That freedom is
-valuable: it lets us learn from possibilities we would otherwise leave
-unexamined. The system should support this exploration alongside human work
-and conventional automation, and remain useful without AI.
+## What our work has taught us so far
 
-## The future we want
+### Freedom to choose our tools
 
-We want engineers to spend more of their effort on the question and its
-consequences, with less effort reconstructing how to do the work. Starting an
-investigation, extending an existing one, or returning to it later should
-preserve what has already been learned.
+In Analog Sim Studies we have felt the cost of tying a procedure to a live
+design session. A frozen window can interrupt an afternoon. Repeating the
+same sequence by hand the next day is a second cost. This is why we prefer
+Python for expressing a study and command-line tools for work we expect to
+repeat. A colleague can read the Python, change a condition, and use the
+scientific libraries they already know. A command someone tries at a terminal
+can later run unattended or be used by an agent. We still want to sit with a
+waveform and explore it visually. We want the work to remain accessible
+after we close that window.
 
-An engineer should be able to express an idea, examine the proposed work,
-carry it out with appropriate tools, interpret the evidence, and revise the
-question. Another permitted person or automated collaborator should be able
-to continue from the recorded work without reconstructing a private session
-or relying on the original author's memory.
+### Evidence that travels with a result
 
-We aim to build an open, headless, Python-native system for analog-design work
-that makes this continuity ordinary. Its capabilities should feel coherent
-to the operator and remain independently useful. Analog design supplies our
-purpose and proving ground. Capabilities that serve broader needs should be
-reusable beyond it without requiring other users to adopt analog concepts.
+A saved waveform in a documented format lets another engineer examine the
+evidence. Deciding
+whether it answers today's question also takes knowledge of the circuit,
+models, conditions, and measurement that gave it meaning. Sometimes a change
+of specification calls only for a fresh judgment on the existing evidence.
+Work worth reusing deserves enough context for someone else to make that call.
 
-This ambition includes authoring, preparation, execution, evaluation,
-exploration, and the preservation of engineering conclusions. Existing tools
-may contribute individual capabilities or substantial parts of the system.
-We should adopt, connect, adapt, or build according to how well the resulting
-work serves the engineer.
+### Composability at every scale
 
-## Carry the inquiry forward
+Software development has taught us the value of dividing a difficult task
+into parts small enough for someone to understand, test, and maintain. A
+measurement that estimates a crossing from waveform samples is one such part.
+Someone can correct its interpolation, check it against a curve with a known
+crossing, and take it to another testbench. The larger study benefits because
+the people who put it together know what the measurement expects and what its
+answer means.
 
-We use “study” as a working name for an inquiry that brings together intent,
-context, actions, evidence, and decisions. It may concern characterization,
-verification, a design change, a comparison, or an unexplained failure. It may
-begin before the question is precise, and simulation may be central,
-secondary, or initially absent.
+We want to try that reasoning at every scale of the project. A team can
+divide an investigation into questions that different people can pursue,
+then bring their findings together around the decision they share. Choosing
+the boundaries takes judgment. If two answers both depend on how the circuit
+was biased, that shared condition has to travel with them. Sometimes the
+simplest useful part is the one that keeps two tightly coupled questions
+together.
 
-The question may change as we learn. Retaining useful context helps us
-understand what we tried and why we chose a next step. Failed experiments and
-rejected alternatives can be worth preserving when they help us continue the
-inquiry or avoid repeating a mistake.
+### How components learn from use
 
-A completed computation is evidence within this inquiry. An engineering
-conclusion also depends on interpretation, assumptions, and the criteria by
-which it is accepted. Keeping those relationships understandable allows
-others to challenge a conclusion and makes later revision possible.
+Our tools need a way to learn from being used. Each component has an
+ONTOLOME, its evolving account of what it is for, what others rely on it
+for, and what it might become. An ONTOLOME steals a little attention from
+the people and agents who encounter it on their way to doing something else.
+It asks them to look briefly at the work from the component’s point of view.
+What did this encounter reveal about its purpose or its assumptions?
 
-## Keep engineering work under the operator's control
+When a user sees something worth carrying forward, they revise that account
+while the experience is fresh. The next user inherits that understanding
+and gets to test it in different circumstances. This is how the component’s
+understanding of itself evolves through ordinary use. The effort it borrows
+should stay small enough that people can get on with the work that brought
+them there.
 
-Engineers should be able to inspect, preserve, share, and extend their work
-without surrendering its meaning to a particular interface or vendor. Open
-tools give us room to improve usability, reduce dependence on costly access,
-and develop capabilities around the work we actually need to do.
+## What others may bring
 
-Headless access serves that control. Essential capabilities should be
-available to a person, script, CI job, or agent without requiring an
-interactive session. Visual interfaces can make exploration and
-interpretation much better; closing or replacing one should leave the work
-available and understandable through the same underlying capabilities.
+This manifesto can evolve in pieces too. Each account above brings an
+experience together with the conviction we draw from it. A designer who has
+learned something different about maintaining a shared tool can revisit the
+passage on composability. Someone whose experience raises a question we have
+yet to ask can give it a passage of its own. In either case we can ask what
+that contribution changes elsewhere in our understanding.
 
-Python is our chosen common language for authoring and extension because it
-lets engineering procedures become inspectable, reusable programs and connects
-them to a broad scientific computing ecosystem. Dependencies may use other
-languages. The commitment is to make the work approachable and programmable,
-with room for engineers to extend it themselves.
+Other designers will have their own reasons for wanting change, and good
+reasons to cherish things we have scarcely noticed. When those experiences
+are shared, we want to understand the circumstances that gave them meaning.
+Where accounts disagree, the difference may tell us something that either
+account alone would miss. A future version of this manifesto should be able
+to give up a conviction as readily as it takes one on.
 
-Ordinary files and documented representations support review, transfer, and
-preservation. Work should remain meaningful beyond the process, machine, or
-service that produced it. Large results and external resources belong in this
-vision too: an authorized collaborator should be able to discover, retrieve,
-and understand them through the recorded work.
-
-## Make evidence trustworthy and reusable
-
-Confidence should come from evidence that can be examined. We should be able
-to understand the basis of a result or conclusion well enough for the use we
-make of it. An exploratory result and a conclusion others will rely on call
-for different depths of verification and supporting context.
-
-Full reproducibility is an ambition of the system. We should preserve or make
-recoverable the dependencies needed to reproduce the work, including external
-models, tool versions, and data. A record should make clear what can be
-reproduced when that matters to its use: exact artifacts, a procedure, or an
-engineering conclusion under stated conditions. Building toward this
-capability should make reproducible work easier, with room for lightweight
-experiments before we decide what deserves fuller preservation.
-
-Reuse should preserve the justification for trusting a result. When something
-changes, we should be able to understand which evidence remains applicable,
-which conclusions need reconsideration, and what further work is needed.
-Saving computation matters because engineering time and resources are finite;
-understanding why saved work is still relevant matters just as much.
-
-## Compose capabilities around real needs
-
-Engineering work crosses tool boundaries. The system should allow useful
-capabilities to participate without demanding that every tool, design, or
-working practice be replaced at once. Existing runnable setups can provide a
-starting point, and their reuse should leave room for substantial change.
-
-We favor composition because it lets capabilities improve independently and
-lets engineers use the parts they need. Clear responsibilities and explicit
-agreements make it possible to replace a part while preserving the meaning
-of the work around it. Coherence means that people can understand how the
-parts contribute to their inquiry.
-
-Boundaries earn their place through that usefulness. Our understanding may
-require combining, separating, replacing, or retiring components. The needs
-that motivate the system should guide those choices; an existing division
-of responsibilities is a revisable means of serving them.
-
-Existing contracts, exclusions, and architectural decisions deserve the same
-scrutiny as new proposals. They record our current understanding of how to
-serve the work; their age, documentation, or passing tests do not establish
-that they remain the best choice. When preserving one creates unnecessary
-coordination, duplicates responsibility, or compromises a needed capability,
-we should examine alternatives at any affected layer before adding a workaround.
-
-Humans and agents should initiate that examination as part of ordinary work,
-without waiting for the operator to request an architectural challenge. Start
-from the need being served, distinguish it from the mechanism currently used,
-and compare keeping, simplifying, replacing, or removing that mechanism.
-Use a small experiment when it can settle the uncertainty. A proposed change
-should explain what it preserves, what it changes, and the evidence and cost
-behind it. Revise contracts explicitly when a better design earns the change;
-do not quietly weaken a user need to fit the implementation. Keep the inquiry
-proportionate to the problem so that reflection helps useful work proceed.
-
-## Learn what deserves to be built
-
-The vision is broader than any current implementation. Its pursuit should
-remain responsive to the needs revealed by actual work and to opportunities
-we have not yet anticipated. Useful experiments can test both engineering
-ideas and our assumptions about the tools that support them.
-
-Prototypes benefit from latitude to act, fail, and change direction. Structure,
-documentation, and review earn their effort when they help us learn, use a
-capability, or make a consequential decision. Their cost in time, attention,
-and computation belongs in that judgment.
-
-We should judge progress by whether people can ask better questions, reduce
-recurring effort, understand their evidence, and continue or revise work with
-greater confidence. New capabilities, simplification, and the removal of an
-unhelpful abstraction can each contribute. Early limitations should remain
-visible without becoming limits on what we believe is worth pursuing.
-
-The reason to build this system is to make engineering effort accumulate as
-accessible, reusable, and revisable knowledge. That purpose should continue
-to guide us as the tools, component boundaries, and possibilities change.
+This is the ground from which we set out. As we try things and learn from
+others, we want to keep asking what has become possible for the people doing
+the work, what they want to carry forward, and what they are still missing.

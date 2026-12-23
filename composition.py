@@ -232,6 +232,8 @@ def _same_interpreter(command: tuple[str, ...]) -> list[str]:
 
 
 def _copy_path(source: Path, target: Path) -> None:
+    if source.name.endswith(".ovnote"):
+        return
     if source.is_dir():
         shutil.copytree(
             source, target, ignore=shutil.ignore_patterns("_build", "_runs", "*.ovnote")

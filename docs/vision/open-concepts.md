@@ -441,9 +441,8 @@ configuration. The dated account below explains the earlier nested form and
 its observations; it is not the current execution API.
 
 **Research update, 2026-10-03:** the post-async nested-study research
-(`hedloom/design/nested-studies-research-2026-10-03.md` in the checkout; design
-records are not published with these docs) checks the September vocabulary
-against current implementation and primary
+([research record](https://github.com/smldis/hedloom/blob/d25a3b9f8cb6bcd3a63204e7b7d7ad73625a906d/design/nested-studies-research-2026-10-03.md), preserved in unmerged Hedloom PR #83; tracked by [issue #84](https://github.com/smldis/hedloom/issues/84)) checks the September vocabulary
+against the implementation at that time and primary
 literature. An adaptive caller probe demonstrates unknown refinement depth,
 one-slot progress and reuse under a changed tolerance. One Runtime already
 provides cross-Run admission and compatible live sharing. What remains missing
@@ -456,14 +455,14 @@ source changes; raw Plan-digest subtree reuse is therefore not a sound shortcut.
 That limitation leaves resolved graphs, fully identified composite recipes and
 trace-validated composite reuse open for exploration; the nestable object need
 not retain today's Study, Plan or Flow shape. These alternatives are recorded in
-`hedloom/design/nested-computation-objects-2026-10-03.md` in the checkout.
+[the nestable-computation-object exploration](https://github.com/smldis/hedloom/blob/d25a3b9f8cb6bcd3a63204e7b7d7ad73625a906d/design/nested-computation-objects-2026-10-03.md) in the same research PR.
 The user's hypothetical rewrite question produced the proposed feature name
 **Study Composition** and a design in
-`hedloom/design/study-composition-from-scratch-2026-10-03.md`: the same study call
+[the from-scratch Study Composition proposal](https://github.com/smldis/hedloom/blob/d25a3b9f8cb6bcd3a63204e7b7d7ad73625a906d/design/study-composition-from-scratch-2026-10-03.md): the same study call
 works as a standalone root or a child, with explicit ports, retained hierarchy
 and shared evaluation. Its naming, common call model and explicit dynamic mode
 remain proposals rather than current public contracts.
-A subsequent feasibility probe (`hedloom/design/study-composition-feasibility-2026-10-03.md`)
+A subsequent feasibility probe ([historical feasibility probe](https://github.com/smldis/hedloom/blob/d25a3b9f8cb6bcd3a63204e7b7d7ad73625a906d/design/study-composition-feasibility-2026-10-03.md))
 reuses the unchanged grid-refinement study twice in one parent through current
 Flow machinery. Cold execution completes with one local slot; warm children
 select the standalone records. This supports an incremental static authoring
@@ -471,7 +470,7 @@ feature, with child policies and exact implementation bindings still to be
 preserved by a public API. Composition evidence above staged Runs remains a
 separate research direction; dynamic Plan nodes, result-dependent kernel
 control and subtree caching remain unadopted.
-The follow-up `hedloom/design/dynamic-study-composition-2026-10-03.md` separates
+The follow-up [dynamic study composition research](https://github.com/smldis/hedloom/blob/d25a3b9f8cb6bcd3a63204e7b7d7ad73625a906d/design/dynamic-study-composition-2026-10-03.md) separates
 editing a child before submission from constructing it in response to running
 results. It proposes transformable Study graph values, accepted child versions
 and host async evaluation, comparing explicit steps and recorded replay where

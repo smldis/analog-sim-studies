@@ -10,7 +10,8 @@ interpretation and its limits without importing those artifacts.
 
 Personal `*.ovnote` review sidecars are kept local in the root and standalone
 Git checkouts. The experimental decomposition branch contains its own ignore
-rules; the parent continues to pin the reviewed decomposition revision. Documentation directory staging skips them. Ignored local files
+rules; the parent continues to pin the reviewed decomposition revision. The
+composed documentation staging skips sidecars. Ignored local files
 remain available to their owner; ignoring them neither deletes them nor changes
 access to a separately served filesystem browser.
 
@@ -27,9 +28,10 @@ real run of the same format belongs outside publication.
 - The downloaded research corpus and evidence were untracked. The whole local
   inquiry is now excluded from root Git candidates.
 - One Hedloom review sidecar was already tracked and present in one historical
-  commit. It was removed from the current index and retained locally. The past
-  copy remains in history; removing it there would require a separate history
-  rewrite and coordination with existing clones.
+  commit. The local research branch removed it from the index while retaining
+  the local file; that removal is proposed in [Hedloom PR #83](https://github.com/smldis/hedloom/pull/83),
+  not in the reviewed Hedloom pin. Removing the historical copy would require
+  separate history-rewrite coordination.
 - The tracked raw-waveform-shaped file in Sidecar Edits is an 18-byte authored
   stale-output fixture used by a cleanup example. It was retained.
 - A narrow marker scan found no private-key blocks or GitHub/AWS token-shaped

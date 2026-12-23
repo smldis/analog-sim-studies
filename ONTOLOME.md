@@ -94,7 +94,7 @@ any affected child ontology.
   staging excludes those sidecars. Maintained findings may inform public guides
   without importing raw evidence or promising bundled corpus reproduction.
   Ignore rules do not erase past history or change filesystem-browser access;
-the scoped audit is maintained in `docs/publication-boundary.md`.
+  the scoped audit is maintained in `docs/publication-boundary.md`.
 - Root integration checks may verify explicit relationships such as
   `netlist-decomposition` consuming `spice-canonical`.
 - `docs/vision/open-concepts.md` registers every concept raised by the Hedloom Flow

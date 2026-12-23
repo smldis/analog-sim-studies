@@ -8,8 +8,9 @@ inquiry workspace, consistent with the existing ignored observatory and
 findings directories. Public documentation may retain a concise maintained
 interpretation and its limits without importing those artifacts.
 
-Personal `*.ovnote` review sidecars are ignored in the root and each standalone
-Git checkout. Documentation directory staging skips them. Ignored local files
+Personal `*.ovnote` review sidecars are kept local in the root and standalone
+Git checkouts. The experimental decomposition branch contains its own ignore
+rules; the parent continues to pin the reviewed decomposition revision. Documentation directory staging skips them. Ignored local files
 remain available to their owner; ignoring them neither deletes them nor changes
 access to a separately served filesystem browser.
 
@@ -41,8 +42,9 @@ real run of the same format belongs outside publication.
 
 Git ignore rules prevent new untracked files from entering ordinary staging;
 they do not remove tracked files or past commits. Child Git repositories require
-their own rules. The decomposition source distribution also explicitly prunes
-`evaluation/` and excludes review sidecars.
+their own rules. The experimental decomposition branch additionally prunes
+`evaluation/` and excludes review sidecars from its source distribution; those
+changes remain under review.
 
 Documentation builds and declared example/resources have a separate surface.
 Maintain public claims there and check their packaged contents; do not add local

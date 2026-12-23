@@ -151,8 +151,10 @@ The decomposition power-domain inquiry exposed a cross-unit terminal-contract
 defect in ngspice VDMOS inputs. Canonical now distinguishes declared three-terminal
 power MOS and explicit thermal terminals from the four-terminal integrated MOS
 interface, retaining type/model identity and unresolved ambiguous syntax.
-Decomposition consumes those roles without promoting `vdmos` to ideal CMOS or
-discarding thermal/isolation terminals. This correction belongs at the existing
+The experimental decomposition work ([PR #1](https://github.com/smldis/netlist-decomposition/pull/1))
+consumes those roles without promoting `vdmos` to ideal CMOS or discarding
+thermal/isolation terminals; it is not part of the composed pin. This correction
+belongs at the existing
 extraction boundary; device-capability and power-role interpretations remain
 decomposition-owned. The original circuit files remain authoritative.
 
@@ -177,8 +179,8 @@ meaning, original basis and semantic validity. Structural Circuit/Device
 contracts remain unchanged. Core-changing transforms require explicit removal
 or reauthoring, and core-only export is explicit. Comparison keeps its existing
 represented-core identity, excluding artifact annotations; its structural
-reports do not promise to export them. Decomposition still analyzes Circuit
-snapshots; its subsequent adapter now exports a root-scoped inspection findings
+reports do not promise to export them. The composed decomposition revision still
+analyzes Circuit snapshots. Its experimental, unmerged adapter exports a root-scoped inspection findings
 namespace, with original producer basis and overlapping roles. Its reading
 renderer consumes saved evidence or canonical artifacts, preserves foreign
 schemas and emits reversible identity maps, explicit unsupported occurrences

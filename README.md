@@ -167,6 +167,10 @@ for what each boundary now really does and what it still does not.
 
 ## Adding another unit
 
+Copy the [ONTOLOME template](ONTOLOME_TEMPLATE.md) to the new unit as
+`ONTOLOME.md`. Keep its opening invitation for future readers and replace
+the bracketed prompts with the component’s own account.
+
 Create a direct directory with `README.md`, `ONTOLOME.md`, `AGENTS.md`, and
 `unit.toml`; keep its source, packaging, tests, docs, examples, and scripts
 there; then add only its relative directory name to this node's

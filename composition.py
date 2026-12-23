@@ -234,7 +234,7 @@ def _same_interpreter(command: tuple[str, ...]) -> list[str]:
 def _copy_path(source: Path, target: Path) -> None:
     if source.is_dir():
         shutil.copytree(
-            source, target, ignore=shutil.ignore_patterns("_build", "_runs")
+            source, target, ignore=shutil.ignore_patterns("_build", "_runs", "*.ovnote")
         )
     else:
         target.parent.mkdir(parents=True, exist_ok=True)

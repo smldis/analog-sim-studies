@@ -25,6 +25,10 @@ studies/_runs/
 /research-observatory/
 /.worktrees/
 /findings/
+/testbench-research/
+
+# Personal review sidecars stay local, including reviews of tracked documents.
+*.ovnote
 
 # working notes, not part of the published repository
 OBJECTIVE.md

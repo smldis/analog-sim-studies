@@ -37,6 +37,7 @@ OTA/PVT plan reference <reference/ota-pvt-plan/README>
 
 Recursive ownership and composition <architecture>
 Governing manifesto <manifesto>
+Publication boundary <publication-boundary>
 ```
 
 ```{toctree}
@@ -48,6 +49,7 @@ Documentation open points <vision/documentation-open-points>
 Conceptual flow foundation <vision/conceptual-flow-foundation>
 Hedloom Flow rebuild <vision/hedloom-flow-rebuild-main>
 Deferred study-runtime research <vision/deferred-study-runtime-research>
+AI software factories for IC studies <vision/ai-factories-for-ic-studies>
 Manifesto challenges <vision/manifesto-challenges>
 Manifesto change catalog <vision/manifesto-change-catalog>
 ```
